@@ -1,8 +1,8 @@
 [submodule "homedir"]
 	path = homedir
-	url = git@github.com:argondev22/homedir.git
+	url = git@github.com:hyogamurase22/homedir.git
 	branch = main
 [submodule "agent-plugins"]
 	path = agent-plugins
-	url = git@github.com:argondev22/agent-plugins.git
+	url = git@github.com:hyogamurase22/agent-plugins.git
 	branch = main
