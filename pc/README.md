@@ -42,7 +42,7 @@
 
 ```sh
 pipx install ansible   # フル版（ansible-core ではない）
-git clone --recurse-submodules git@github.com:argondev22/environment.git ~/Environment
+git clone --recurse-submodules git@github.com:hyogamurase22/environment.git ~/Environment
 cd ~/Environment/pc
 echo "<vault のパスワード>" > .vault_pass   # all.yml の復号用（gitignore 済み）
 make check   # dry-run

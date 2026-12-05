@@ -26,5 +26,5 @@ environment/
 サブモジュールごと clone してから playbook を実行する。手順は `pc/README.md` を参照。
 
 ```sh
-git clone --recurse-submodules git@github.com:argondev22/environment.git ~/Environment
+git clone --recurse-submodules git@github.com:hyogamurase22/environment.git ~/Environment
 ```

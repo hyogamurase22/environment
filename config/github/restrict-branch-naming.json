@@ -3,7 +3,7 @@
   "name": "Restrict Branch Naming",
   "target": "branch",
   "source_type": "Repository",
-  "source": "argondev22/template.development",
+  "source": "hyogamurase22/template.development",
   "enforcement": "active",
   "conditions": {
     "ref_name": {

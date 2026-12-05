@@ -11,9 +11,9 @@ description: PC 環境（Environment・homedir・agent-plugins の3リポジト�
 
 | リポジトリ | 役割 | 編集する場所 |
 |---|---|---|
-| Environment（argondev22/environment） | PC 構築の入口。Ansible playbook（`pc/`）で Homebrew / mise / chezmoi / zsh / age を入れ、chezmoi で homedir を展開する。外部スキルの導入（`pc/bin/skills.sh`）も持つ | このリポジトリ（`~/Environment`） |
-| homedir（argondev22/homedir） | chezmoi のソース。`~` 配下のドットファイル・エージェント設定の正 | `~/Environment/homedir`（サブモジュール = chezmoi のソース。`chezmoi source-path` で確認できる） |
-| agent-plugins（argondev22/agent-plugins） | 自作の汎用スキル・プラグイン（どの環境でも使えるもの） | `~/Environment/agent-plugins`（サブモジュール） |
+| Environment（hyogamurase22/environment） | PC 構築の入口。Ansible playbook（`pc/`）で Homebrew / mise / chezmoi / zsh / age を入れ、chezmoi で homedir を展開する。外部スキルの導入（`pc/bin/skills.sh`）も持つ | このリポジトリ（`~/Environment`） |
+| homedir（hyogamurase22/homedir） | chezmoi のソース。`~` 配下のドットファイル・エージェント設定の正 | `~/Environment/homedir`（サブモジュール = chezmoi のソース。`chezmoi source-path` で確認できる） |
+| agent-plugins（hyogamurase22/agent-plugins） | 自作の汎用スキル・プラグイン（どの環境でも使えるもの） | `~/Environment/agent-plugins`（サブモジュール） |
 
 **`homedir/` と `agent-plugins/` は Environment のサブモジュールだが、その中で直接作業する**（編集・commit・push もサブモジュールの中で行う）。サブモジュールの git 操作は `scripts/sync-submodules.sh` が面倒を見る（第6節）。
 

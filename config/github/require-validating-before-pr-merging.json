@@ -3,7 +3,7 @@
   "name": "Require Validating before PR Merging",
   "target": "branch",
   "source_type": "Repository",
-  "source": "argondev22/template.development",
+  "source": "hyogamurase22/template.development",
   "enforcement": "active",
   "conditions": {
     "ref_name": {
