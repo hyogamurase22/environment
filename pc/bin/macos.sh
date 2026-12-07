@@ -166,6 +166,7 @@ on run argv
         {"Google Drive", true}, ¬
         {"Shottr", true}, ¬
         {"Notion", true}, ¬
+        {"Opal", true}, ¬
         {"1Password", false}, ¬
         {"Docker", false}, ¬
         {"Kiro CLI", false}, ¬
