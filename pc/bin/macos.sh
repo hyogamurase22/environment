@@ -166,11 +166,11 @@ on run argv
         {"Google Drive", true}, ¬
         {"Shottr", true}, ¬
         {"Notion", true}, ¬
+        {"Notion Calendar", true}, ¬
         {"Opal", true}, ¬
         {"1Password", false}, ¬
         {"Docker", false}, ¬
         {"Kiro CLI", false}, ¬
-        {"Notion Calendar", false}, ¬
         {"Xcode", false}, ¬
         {"cmux", false}, ¬
         {"draw.io", false}}
