@@ -20,33 +20,43 @@ description: リポジトリの最新の内容をこの PC に取り込んで反
 ## 1. 取り込み
 
 1. 状況を読み取りで確認する。`git fetch` のあと、Environment が origin より何件遅れているか、手元に未 push のコミットがないかを見る。
+
    ```sh
    cd ~/Environment && git fetch -q origin && git status -sb
    ```
+
 2. 遅れているだけなら fast-forward で更新する。履歴が分岐していたら中止して報告する。
+
    ```sh
    git pull --ff-only
    ```
+
 3. サブモジュールを最新にする。先に `--dry-run` で何が起きるかを見る。
+
    ```sh
    .agents/skills/organize/scripts/sync-submodules.sh --dry-run
    .agents/skills/organize/scripts/sync-submodules.sh
    ```
+
    報告が出たサブモジュールの扱いは、`organize` スキルの「サブモジュールの扱い」に従う。
 4. ポインタが進んで Environment にコミットが作られていたら、push してよいかを確認してから push する。
 
 ## 2. 反映（chezmoi）
 
 1. 差分を全部見せる。向きは **`-` が今のファイル、`+` が apply で書かれる内容**。
+
    ```sh
    chezmoi diff
    ```
+
 2. ファイルごとに「何が変わるか」「反映後に何が起きるか」を平易にまとめる。
 3. 想定外の差分（この PC のファイルをアプリが書き換えた結果、`-` 側に新しい内容があるなど）があれば、apply の前に止めて確認する。この PC の変更を取り込みたいなら `chezmoi re-add`（これもソースを書き換えるので確認）、捨ててよいなら apply。
 4. オペレーターの了解を得てから適用する。
+
    ```sh
    chezmoi apply --no-tty
    ```
+
    対話の入力待ちで止まったら、オペレーターに自分の端末で `chezmoi apply` を実行してもらう。
 5. `chezmoi diff` が空になったことを確認する。
 
@@ -64,18 +74,22 @@ description: リポジトリの最新の内容をこの PC に取り込んで反
 ## 4. 更新（ツール・アプリ）
 
 1. まず読み取りで何が古いかを見る。
+
    ```sh
    brew outdated --cask
    brew outdated --formula
    mise outdated
    ```
+
 2. 更新してよいものをオペレーターに確認する。`brew bundle` は Brewfile に書かれたものを更新する。書かれていないものは更新しない。
 3. **アプリの更新は、実行中のアプリを入れ替える。** 今動いているターミナルやエージェントの実体が含まれていることがある。その場合は、オペレーターに、**更新対象でないターミナルで自分で実行してもらう**。実行前に、保存していない作業を閉じるよう伝える。
 4. アプリ自身が更新機能を持つものは、アプリ側で更新してよい。`brew bundle` の出力で `Using <name>` と出たものは、更新されていない。
 5. **Xcode 本体が入っている場合**: Homebrew は、そのバージョンも確認する。古いと `brew bundle` が「too outdated」で止まる。更新後は、ライセンスの同意が必要になることがある。
+
    ```sh
    sudo xcodebuild -license accept
    ```
+
    sudo のパスワードが要るので、オペレーターの端末で実行してもらう。Command Line Tools は別物なので、`xcode-select -p` と `softwareupdate` の案内も合わせて確認する。
 6. 外部スキル（`npx skills` で入れたもの）は、オペレーターの端末で `npx skills update -g`。
 
